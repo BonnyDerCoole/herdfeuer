@@ -1,0 +1,70 @@
+name: Build and publish release jars
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore source snapshot
+        if: hashFiles('.bootstrap/payload-*') != ''
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, glob, lzma, tarfile, io, shutil
+          parts = sorted(glob.glob('.bootstrap/payload-*'))
+          data = base64.b64decode(''.join(open(p).read().strip() for p in parts))
+          raw = lzma.decompress(data)
+          with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as tf:
+              tf.extractall('.')
+          shutil.rmtree('.bootstrap')
+          print('Restored source from', len(parts), 'chunks')
+          PY
+          chmod +x gradlew || true
+      - name: Regenerate textures and resource JSON
+        run: |
+          python3 -m pip install --quiet pillow==13.0.0
+          python3 tools/generate_textures.py
+          python3 tools/generate_resources.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Ensure Gradle wrapper
+        run: gradle wrapper --gradle-version 8.14.3 --console=plain
+      - name: Build and test
+        run: gradle clean build --console=plain
+      - name: Stage release jars
+        run: |
+          mkdir -p releases
+          cp build/libs/herdfeuer-1.0.0.jar build/libs/herdfeuer-1.0.0-sources.jar releases/
+          ls -l build/libs/ releases/
+          sha256sum build/libs/herdfeuer-1.0.0.jar build/libs/herdfeuer-1.0.0-sources.jar
+      - name: Commit source and jars
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add Herdfeuer 1.0.0 source, build and release jars"
+            git push
+          fi
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.0.0 build/libs/herdfeuer-1.0.0.jar build/libs/herdfeuer-1.0.0-sources.jar --clobber
