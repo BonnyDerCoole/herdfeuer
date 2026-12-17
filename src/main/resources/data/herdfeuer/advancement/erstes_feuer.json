@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "herdfeuer:glutkern"
+    },
+    "title": {
+      "translate": "advancements.herdfeuer.erstes_feuer.title"
+    },
+    "description": {
+      "translate": "advancements.herdfeuer.erstes_feuer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lit_fire": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BKB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "K": {
+      "item": "herdfeuer:glutkern"
+    }
+  },
+  "result": {
+    "id": "herdfeuer:wegstein",
+    "count": 2
+  }
+}

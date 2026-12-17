@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "herdfeuer:wegstein"
+    },
+    "title": {
+      "translate": "advancements.herdfeuer.netz_der_waerme.title"
+    },
+    "description": {
+      "translate": "advancements.herdfeuer.netz_der_waerme.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "connected": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

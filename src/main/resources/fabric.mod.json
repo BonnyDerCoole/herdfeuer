@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "herdfeuer",
+  "version": "${version}",
+  "name": "Herdfeuer",
+  "description": "Koop-Survival-Mod: Ein Netzwerk aus Schutzfeuern, Glutkernen, Wegsteinen und dem Aschengeist.",
+  "authors": ["Ron"],
+  "license": "MIT",
+  "icon": "assets/herdfeuer/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["de.ron.herdfeuer.HerdfeuerMain"],
+    "client": ["de.ron.herdfeuer.client.HerdfeuerClient"]
+  },
+  "mixins": [
+    "herdfeuer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

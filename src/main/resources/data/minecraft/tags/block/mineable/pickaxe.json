@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "herdfeuer:glutkristall_erz",
+    "herdfeuer:glutstein",
+    "herdfeuer:glutglas",
+    "herdfeuer:wegstein",
+    "herdfeuer:herdfeuer"
+  ]
+}

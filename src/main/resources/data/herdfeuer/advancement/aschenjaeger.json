@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "herdfeuer:glutkern"
+    },
+    "title": {
+      "translate": "advancements.herdfeuer.aschenjaeger.title"
+    },
+    "description": {
+      "translate": "advancements.herdfeuer.aschenjaeger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "slain": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

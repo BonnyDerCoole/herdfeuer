@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "herdfeuer:block/herdfeuer_off"
+    },
+    "lit=true": {
+      "model": "herdfeuer:block/herdfeuer_on"
+    }
+  }
+}

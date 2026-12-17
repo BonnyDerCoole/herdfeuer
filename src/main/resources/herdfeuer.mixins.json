@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "de.ron.herdfeuer.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobEntitySpawnGuardMixin",
+    "PathAwareEntitySpawnGuardMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
